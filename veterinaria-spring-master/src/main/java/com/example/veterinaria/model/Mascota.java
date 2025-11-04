@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 public class Mascota {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(nullable = false)
@@ -21,22 +22,26 @@ public class Mascota {
     @Column(nullable = false)
     private Integer edad;
 
+    @Column(nullable = false)
+    private Double peso;
+
     // Constructor vacío
     public Mascota(){
     }
 
     // Constructor con parámetros
-    public Mascota(String nombre, String especie, String raza, Integer edad, Integer id) {
+
+    public Mascota(Integer id, String nombre, String especie, String raza, Integer edad, Double peso) {
         this.id = id;
         this.nombre = nombre;
         this.especie = especie;
         this.raza = raza;
         this.edad = edad;
+        this.peso = peso;
     }
 
+
     // Getters y Setters
-
-
     public Integer getId() {
         return id;
     }
@@ -76,4 +81,13 @@ public class Mascota {
     public void setEdad(Integer edad) {
         this.edad = edad;
     }
+
+    public Double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(Integer edad) {
+        this.peso = peso;
+    }
+
 }

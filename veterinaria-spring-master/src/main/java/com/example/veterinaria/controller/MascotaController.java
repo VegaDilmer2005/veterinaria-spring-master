@@ -30,7 +30,7 @@ public class MascotaController {
     @PostMapping
     public ResponseEntity<?> crearMascota(@RequestBody Mascota mascota){
         if(mascota.getNombre()== null || mascota.getNombre().trim().isEmpty()){
-            return ResponseEntity.badRequest().body("el ca,mpo nombre es obligatorio");
+            return ResponseEntity.badRequest().body("el campo nombre es obligatorio");
         }
 
         if(mascota.getEdad()== null ){
@@ -39,6 +39,10 @@ public class MascotaController {
 
         if(mascota.getEspecie()== null){
             return ResponseEntity.badRequest().body("el campo especie es obligatorio");
+        }
+
+        if(mascota.getPeso() == null){
+            return ResponseEntity.badRequest().body("el campo peso es obligatorio");
         }
         return ResponseEntity.ok(mascotaService.crearMascota(mascota));
 
